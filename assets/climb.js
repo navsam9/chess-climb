@@ -5,7 +5,6 @@
 
 import { Position, parseUci, sameMove, uci, rank } from "./rules.js";
 
-const SITE = "https://playchessclimb.com";
 const RUNGS = 10;
 const APP_STORE = "https://apps.apple.com/app/id6815836856";
 const PLAY_STORE = "https://play.google.com/store/apps/details?id=com.navidsamiei.chessclimb";
@@ -94,10 +93,10 @@ function clockText(seconds) {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
 
-/** The app's share, with the site's address under it. */
+/** The app's share: the day and score, then the squares. No link, which chats sent as a second message. */
 function shareText(day, cleared, fell) {
   const squares = "🟩".repeat(cleared) + (fell ? "❌" : "") + "⬜".repeat(Math.max(0, RUNGS - cleared - (fell ? 1 : 0)));
-  return `Chess Climb · ${shortDate(day)} · ${cleared} of ${RUNGS}\n${squares}\n${SITE}`;
+  return `Chess Climb · ${shortDate(day)} · ${cleared} of ${RUNGS}\n${squares}`;
 }
 
 function rungsHTML(cleared, fell, size) {
