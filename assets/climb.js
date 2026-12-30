@@ -656,7 +656,12 @@ class BoardView {
       `<button type="button" data-kind="${kind}" style="left:${x}px;top:${y + index * this.unit * direction}px;width:${this.unit}px;height:${this.unit}px" aria-label="${{ q: "Queen", n: "Knight", r: "Rook", b: "Bishop" }[kind]}">`
       + `<img src="assets/pieces/${color}${kind.toUpperCase()}.svg" alt=""></button>`).join("");
     this.picker.hidden = false;
+    // On a touch screen the tap that opened the picker also clicks what has just come under the finger, the queen. Only a
+    // press that began on the picker counts, or a key's, which has no pointer.
+    let pressed = false;
+    this.picker.onpointerdown = () => { pressed = true; };
     this.picker.onclick = (event) => {
+      if (!pressed && event.detail > 0) return;
       const kind = event.target.closest("button")?.dataset.kind;
       const pending = this.promotion;
       this.closePicker();
